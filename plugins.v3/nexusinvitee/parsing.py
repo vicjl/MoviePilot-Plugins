@@ -12,7 +12,22 @@ _UNITS = {"B": 1, "KB": 1024, "MB": 1024 ** 2, "GB": 1024 ** 3,
           "TB": 1024 ** 4, "PB": 1024 ** 5, "EB": 1024 ** 6}
 
 
-def _size_to_bytes(value: Any) -> Optional[float]:
+def invitee_account_state(invitee: Dict[str, Any]) -> str:
+    """Separate activation from bans when the parser recorded icon evidence.
+
+    Older caches and other handlers have no such evidence, so retain their
+    established enabled=No interpretation until new data is fetched.
+    """
+    enabled = str(invitee.get("enabled", "")).strip().casefold()
+    icon = invitee.get("disabled_icon")
+    if isinstance(icon, bool):
+        if icon:
+            return "disabled"
+        return "inactive" if enabled in {"no", "false", "0", "否", "未启用", "未啟用"} else "active"
+    return "disabled" if enabled == "no" else "active"
+
+
+def size_to_bytes(value: Any) -> Optional[float]:
     match = _SIZE_RE.search(str(value or ""))
     if not match:
         return None
@@ -63,8 +78,8 @@ def sanitize_invitees(invitees: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
         ratio = _ratio(invitee.get("ratio"))
         if ratio is None:
-            uploaded = _size_to_bytes(invitee.get("uploaded"))
-            downloaded = _size_to_bytes(invitee.get("downloaded"))
+            uploaded = size_to_bytes(invitee.get("uploaded"))
+            downloaded = size_to_bytes(invitee.get("downloaded"))
             if uploaded is not None and downloaded is not None:
                 ratio = float("inf") if downloaded == 0 and uploaded > 0 else (
                     uploaded / downloaded if downloaded > 0 else None

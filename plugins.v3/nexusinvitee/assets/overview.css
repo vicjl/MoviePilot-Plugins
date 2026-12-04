@@ -1,0 +1,58 @@
+/* Metrics and icon artwork shared by the detail page and dashboard widget. */
+.nexus-metrics-root {
+  --nexus-line: rgba(var(--v-border-color), .13);
+  --nexus-muted: rgba(var(--v-theme-on-surface), .72);
+  --nexus-ease: cubic-bezier(.22, 1, .36, 1);
+}
+.nexus-metrics-root .nexus-overview { container: nexus-overview / inline-size; padding-top: 4px; overflow: hidden; }
+.nexus-metrics-root .nexus-overview-groups { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2fr); margin: 4px 0 0; }
+.nexus-metrics-root .nexus-overview-group { min-width: 0; padding-inline: 12px; }
+.nexus-metrics-root .nexus-overview-group:first-child { padding-inline-start: 0; }
+.nexus-metrics-root .nexus-overview-group:last-child { padding-inline-end: 0; }
+.nexus-metrics-root .nexus-overview-group + .nexus-overview-group { border-inline-start: 1px solid var(--nexus-line); }
+.nexus-metrics-root .nexus-overview-group-title { margin: 0 0 4px; font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.nexus-metrics-root .nexus-overview-stats { display: grid; grid-template-columns: repeat(var(--nexus-stat-columns), minmax(0, 1fr)); gap: 0; margin: 0; }
+.nexus-metrics-root .nexus-api-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; margin-block-start: 8px; padding-block-start: 4px; border-block-start: 1px solid var(--nexus-line); }
+.nexus-metrics-root .nexus-api-counts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .8125rem; }
+.nexus-metrics-root .nexus-api-counts span { white-space: nowrap; }
+.nexus-metrics-root .nexus-api-counts strong { margin-inline-start: .125rem; font-variant-numeric: tabular-nums; }
+.nexus-metrics-root .nexus-overview-stat { width: auto; max-width: none; min-width: 0; padding: 8px 2px 4px; }
+.nexus-metrics-root .nexus-overview-stat > div { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 2px; }
+.nexus-metrics-root .nexus-overview-stat .v-icon { display: inline-flex; width: 28px; height: 28px; margin: 0 !important; font-size: 24px; transition: transform 180ms var(--nexus-ease); }
+.nexus-metrics-root .nexus-stat-symbol { display: inline-flex; flex-shrink: 0; line-height: 0; }
+.nexus-metrics-root .nexus-symbol-motion, .nexus-metrics-root .nexus-symbol-static { width: var(--nexus-icon-size, 24px); height: var(--nexus-icon-size, 24px); align-items: center; justify-content: center; }
+.nexus-metrics-root .nexus-symbol-motion { display: none; }
+.nexus-metrics-root .nexus-symbol-static { display: inline-flex; }
+@media (prefers-reduced-motion: no-preference) {
+  .nexus-metrics-root .nexus-stat-symbol[data-nexus-icon-active] .nexus-symbol-motion { display: inline-flex; }
+  .nexus-metrics-root .nexus-stat-symbol[data-nexus-icon-active] .nexus-symbol-static { display: none; }
+}
+.nexus-metrics-root .nexus-stat-symbol svg { display: block; width: 100%; height: 100%; }
+.nexus-metrics-root .nexus-overview-stat .text-h5 { display: flex; align-items: center; white-space: nowrap; max-width: 100%; font-size: clamp(.75rem, calc(100cqw / var(--nexus-number-width, 1)), 1.5rem) !important; line-height: 1.4; min-height: 34px; font-variant-numeric: tabular-nums; }
+.nexus-metrics-root .nexus-overview-stat .text-caption { white-space: nowrap; color: var(--nexus-muted) !important; }
+@container nexus-overview (500px < width <= 780px) {
+  .nexus-metrics-root .nexus-overview-groups { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .nexus-metrics-root .nexus-overview-group:first-child {
+    grid-column: 1 / -1;
+    padding: 0 0 10px;
+    border-block-end: 1px solid var(--nexus-line);
+    margin-block-end: 10px;
+  }
+  .nexus-metrics-root .nexus-overview-group:nth-child(2) { padding-inline-start: 0; border-inline-start: 0; }
+}
+@container nexus-overview (max-width: 500px) {
+  .nexus-metrics-root .nexus-overview-groups { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .nexus-metrics-root .nexus-overview-group { padding-inline: 0; }
+  .nexus-metrics-root .nexus-overview-group + .nexus-overview-group {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--nexus-line);
+    padding-block-start: 10px;
+  }
+}
+@container nexus-overview (max-width: 300px) {
+  .nexus-metrics-root .nexus-overview-stat { padding-inline: 0; }
+  .nexus-metrics-root .nexus-overview-stat .text-caption { font-size: .6875rem !important; }
+}
+@container nexus-overview (max-width: 266px) {
+  .nexus-metrics-root .nexus-overview-group:first-child .nexus-overview-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
